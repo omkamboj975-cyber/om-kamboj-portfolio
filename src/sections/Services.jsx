@@ -1,86 +1,107 @@
-import { useRef } from "react";
-import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
-import { servicesData } from "../constants";
-import { useMediaQuery } from "react-responsive";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/all";
+import { Layers, Rocket, Sparkles, Zap } from "lucide-react";
+import { services } from "../data/services";
+import SectionHeader from "../components/ui/SectionHeader";
 
-gsap.registerPlugin(ScrollTrigger);
+const ICONS = {
+  layers: Layers,
+  zap: Zap,
+  sparkles: Sparkles,
+  rocket: Rocket,
+};
 
-const Services = () => {
-  const text = `I build secure, high-performance full-stack apps
-    with smooth UX and real-time features
-    that work, not headaches.`;
-  const serviceRefs = useRef([]);
-  const isDesktop = useMediaQuery({ minWidth: "48rem" }); //768px
-
-  useGSAP(() => {
-    serviceRefs.current.forEach((el) => {
-      if (!el) return;
-
-      gsap.from(el, {
-        y: 200,
-        scrollTrigger: {
-          trigger: el,
-          start: "top 80%",
-        },
-        duration: 1,
-        ease: "circ.out",
-      });
-    });
-  }, []);
-
+/**
+ * "What I do" — four capabilities as sticky, stacked dark cards. On smaller
+ * screens the cards fall back to a regular vertical stack so their content
+ * always stays reachable.
+ */
+export function Services() {
   return (
-    <section id="services" className="min-h-screen bg-black rounded-t-4xl">
-      <AnimatedHeaderSection
-        subTitle={"Behind the scene, Beyond the screen"}
-        title={"Service"}
-        text={text}
-        textColor={"text-white"}
-        withScrollTrigger={true}
-      />
-      {servicesData.map((service, index) => (
-        <div
-          ref={(el) => (serviceRefs.current[index] = el)}
-          key={index}
-          className="sticky px-10 pt-6 pb-12 text-white bg-black border-t-2 border-white/30"
-          style={
-            isDesktop
-              ? {
-                  top: `calc(10vh + ${index * 5}em)`,
-                  marginBottom: `${(servicesData.length - index - 1) * 5}rem`,
-                }
-              : { top: 0 }
-          }
-        >
-          <div className="flex items-center justify-between gap-4 font-light">
-            <div className="flex flex-col gap-6">
-              <h2 className="text-4xl lg:text-5xl">{service.title}</h2>
-              <p className="text-xl leading-relaxed tracking-widest lg:text-2xl text-white/60 text-pretty">
-                {service.description}
-              </p>
-              <div className="flex flex-col gap-2 text-2xl sm:gap-4 lg:text-3xl text-white/80">
-                {service.items.map((item, itemIndex) => (
-                  <div key={`item-${index}-${itemIndex}`}>
-                    <h3 className="flex">
-                      <span className="mr-12 text-lg text-white/30">
-                        0{itemIndex + 1}
+    <section
+      id="services"
+      className="section-dark relative rounded-t-[2rem] pt-20 pb-16 md:rounded-t-[3rem] md:pt-28 md:pb-20 lg:pt-32"
+    >
+      <div className="container-x">
+        <SectionHeader
+          index="02"
+          label="Services"
+          title={["What I", { text: "do", accent: true }]}
+          description="Four ways I help turn an idea into a product that holds up in production — not just in a demo."
+        />
+      </div>
+
+      <div className="container-x mt-12 md:mt-16">
+        <div className="relative">
+          {services.map((service, index) => {
+            const Icon = ICONS[service.icon] ?? Layers;
+
+            return (
+              <article
+                key={service.index}
+                className="group relative mb-5 overflow-hidden rounded-[1.75rem] border border-paper/10 bg-ink-card p-6 transition-colors duration-500 last:mb-0 hover:border-gold/25 sm:p-8 md:p-10 lg:sticky lg:mb-6 lg:p-12"
+                style={{
+                  top: `calc(5.25rem + ${index * 1.05}rem)`,
+                  zIndex: index + 1,
+                }}
+              >
+                {/* Decorative brass orbit + index watermark */}
+                <div
+                  className="pointer-events-none absolute -right-24 -bottom-32 h-72 w-72 rounded-full border border-gold/10"
+                  aria-hidden="true"
+                >
+                  <div className="absolute inset-8 rounded-full border border-gold/[0.07]" />
+                </div>
+                <span
+                  className="pointer-events-none absolute right-5 -bottom-5 text-[7.5rem] leading-none font-black tracking-tighter text-paper/[0.035] select-none sm:right-8 sm:text-[10rem]"
+                  aria-hidden="true"
+                >
+                  {service.index}
+                </span>
+
+                <div className="relative grid gap-8 lg:grid-cols-12 lg:gap-10">
+                  <div className="flex flex-col lg:col-span-7">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="eyebrow text-gold">
+                        {service.index} / {String(services.length).padStart(2, "0")}
                       </span>
-                      {item.title}
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/25 bg-gold/10 text-gold transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-105">
+                        <Icon className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" />
+                      </span>
+                    </div>
+
+                    <h3 className="mt-7 text-[clamp(2rem,4.1vw,3.8rem)] leading-[1.02] font-light tracking-[-0.04em] text-paper md:mt-9">
+                      {service.title}
                     </h3>
-                    {itemIndex < service.items.length - 1 && (
-                      <div className="w-full h-px my-2 bg-white/30" />
-                    )}
+
+                    <p className="section-copy mt-4 max-w-xl text-[1.02rem] leading-[1.66]">
+                      {service.summary}
+                    </p>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
+
+                  <div className="flex flex-col justify-end lg:col-span-5">
+                    <p className="eyebrow text-paper/60">In practice</p>
+                    <ul className="mt-3.5 divide-y divide-paper/10 border-t border-paper/10">
+                      {service.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 py-3 text-[0.94rem] leading-snug text-paper/80"
+                        >
+                          <span
+                            className="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-gold"
+                            aria-hidden="true"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
-      ))}
+      </div>
     </section>
   );
-};
+}
 
 export default Services;
