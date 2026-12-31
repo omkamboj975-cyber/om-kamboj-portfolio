@@ -48,18 +48,19 @@ export function Statement() {
     <section
       ref={sectionRef}
       aria-label="How I approach building products"
-      className="relative pb-20 md:pb-28 lg:pb-32"
+      className="section-pad-bottom relative"
     >
       <div className="container-x">
-        <div className="section-rail flex items-center gap-4 border-t border-ink/12 pt-5">
-          <span className="section-rail-index eyebrow">Approach</span>
-          <span className="section-rail-line h-px flex-1" aria-hidden="true" />
-          <span className="eyebrow">From idea to production</span>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-ink/12 pt-5">
+          <span className="font-serif text-[1.05rem] leading-none italic text-gold-deep">
+            Approach
+          </span>
+          <span className="text-sm text-ink/60">From idea to production</span>
         </div>
 
         <p
           ref={textRef}
-          className="text-statement mt-9 max-w-[74rem] text-ink md:mt-12"
+          className="text-statement mt-8 max-w-[72rem] text-ink md:mt-10"
         >
           {words.map((word, index) => {
             const clean = word.replace(/[^\w]/g, "");
@@ -70,7 +71,7 @@ export function Statement() {
                 <span
                   data-word
                   className={`inline-block will-change-[opacity] ${
-                    isAccent ? "text-gold-deep italic" : ""
+                    isAccent ? "accent" : ""
                   }`}
                 >
                   {word}
@@ -80,15 +81,24 @@ export function Statement() {
           })}
         </p>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-ink/12 pt-5 md:mt-16">
-          <p className="eyebrow text-ink/60">
+        <div className="mt-10 flex flex-col gap-4 border-t border-ink/12 pt-5 sm:flex-row sm:items-baseline sm:justify-between md:mt-12">
+          <p className="text-sm text-ink/65">
             Schema-first · Real-time by default · Built to ship
           </p>
-          <div className="flex flex-wrap gap-2">
-            <span className="chip">01 — Model</span>
-            <span className="chip">02 — Build</span>
-            <span className="chip">03 — Ship</span>
-          </div>
+          <ul className="dot-list text-sm text-ink/70">
+            <li>
+              <span className="mr-1.5 font-serif italic text-gold-deep">01</span>
+              Model
+            </li>
+            <li>
+              <span className="mr-1.5 font-serif italic text-gold-deep">02</span>
+              Build
+            </li>
+            <li>
+              <span className="mr-1.5 font-serif italic text-gold-deep">03</span>
+              Ship
+            </li>
+          </ul>
         </div>
       </div>
     </section>

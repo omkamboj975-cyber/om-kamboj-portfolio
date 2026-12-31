@@ -27,16 +27,16 @@ export function Work() {
   const supporting = projects.filter((project) => project.id !== featured.id);
 
   return (
-    <section id="work" className="relative py-20 md:py-28 lg:py-32">
+    <section id="work" className="section-pad relative">
       <div className="container-x">
         <SectionHeader
           index="04"
           label="Selected Work"
-          title={["Selected", { text: "work.", accent: true }]}
+          title={["Selected work"]}
           description="Three products shipped to real URLs — and the engineering decisions that hold them together."
         />
 
-        <div className="mt-12 md:mt-16">
+        <div className="mt-12 md:mt-14">
           <ProjectIndex projects={projects} onSelect={handleSelect} />
         </div>
 
@@ -53,15 +53,15 @@ export function Work() {
           </div>
         ))}
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-ink/12 pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-20">
-          <p className="text-sm text-ink/60">
+        <div className="mt-16 flex flex-col gap-4 border-t border-ink/12 pt-5 sm:flex-row sm:items-baseline sm:justify-between md:mt-20">
+          <p className="text-sm text-ink/65">
             More experiments, utilities and works-in-progress live on GitHub.
           </p>
           <a
             href="https://github.com/omkamboj975-cyber"
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline inline-flex items-center gap-1.5 self-start text-sm font-medium text-ink sm:self-auto"
+            className="link-underline inline-flex items-center gap-1.5 self-start text-sm text-ink sm:self-auto"
           >
             Browse repositories
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -6,7 +6,7 @@ Source code for my personal portfolio: an editorial, single-page site that prese
 
 ## Highlights
 
-- **Typographic design system** — self-hosted Amiamie (WOFF2), a warm paper / ink / brass-gold palette, fluid `clamp()` type scale and a reusable `.container-x` layout grid.
+- **Typographic design system** — self-hosted Amiamie (sans, 300–900 with italics) paired with Newsreader Italic (variable serif, OFL) for editorial emphasis, set on a warm paper / ink / brass-gold palette with fluid `clamp()` type and a reusable `.container-x` grid. Brass accents are context-aware (deep brass on paper, light brass on ink) and checked for contrast.
 - **Scroll choreography** — Lenis smooth scrolling driven by GSAP's ticker, GSAP ScrollTrigger reveals, a hide-on-scroll header, scroll progress bar and marquee ticker.
 - **Lazy 3D hero** — a React Three Fiber scene (brass sphere, wireframe icosahedron, orbiting rings) loads in its own chunk only when WebGL is available. Visitors without WebGL, or who prefer reduced motion, get a lightweight static SVG illustration instead.
 - **Interactive case studies** — hover-preview project index, browser-framed screenshots with keyboard-accessible tabs and a focus-trapped lightbox viewer.
@@ -44,7 +44,8 @@ npm run preview   # serve the production build locally
 .
 ├─ index.html                  # document head, meta, Open Graph / Twitter tags, font preloads
 ├─ public/
-│  ├─ fonts/                   # Amiamie WOFF2 (Light, Regular, Italic, Black, Black Italic)
+│  ├─ fonts/                   # Amiamie (Light, Regular, Italic, Black, Black Italic)
+│  │                           # + Newsreader Italic (variable, OFL)
 │  ├─ textures/grain.png       # subtle paper grain overlay
 │  ├─ Om_Kamboj_Resume.pdf     # downloadable résumé
 │  ├─ og-image.jpg             # 1200×630 social preview image
@@ -56,7 +57,7 @@ npm run preview   # serve the production build locally
 │  ├─ components/
 │  │  ├─ hero/                 # HeroVisual (WebGL detection + lazy scene), HeroScene, HeroFallback
 │  │  ├─ ui/                   # Preloader, Lightbox, BrowserFrame, Marquee, SectionHeader,
-│  │  │                        # ScrollProgress, SocialLinks, TechIcon
+│  │  │                        # ScrollProgress, SocialLinks
 │  │  └─ work/                 # ProjectIndex, ProjectCaseStudy, ProjectScreens
 │  ├─ context/                 # SmoothScrollProvider (Lenis + scroll lock + queued scrollTo + deep links)
 │  ├─ data/                    # site, about, services, skills, projects, journey content
@@ -73,7 +74,7 @@ All copy lives in `src/data/` — components read from these modules, so most up
 
 - `site.js` — name, role, tagline, email, availability, navigation links, socials, hero meta, marquee items.
 - `about.js` — bio paragraphs, quick facts and the principles behind how I build.
-- `services.js` — service cards and the four engineering principles.
+- `services.js` — service rows and the four engineering principles.
 - `skills.js` — six skill groups (Languages, Frontend, Backend & APIs, Data & Caching, AI & Document Automation, Tools & Deployment). No percentage bars — just the tools used where they matter.
 - `projects.js` — the three case studies (screenshots, stack, highlights, engineering notes, links).
 - `journey.js` — development timeline, education entries and achievements.

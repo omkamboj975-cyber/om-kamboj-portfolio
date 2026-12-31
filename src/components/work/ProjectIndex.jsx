@@ -83,13 +83,12 @@ export function ProjectIndex({ projects, onSelect }) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      <div className="flex items-center justify-between gap-4 py-4">
-        <p className="eyebrow text-ink/60">
+      <div className="flex items-baseline justify-between gap-4 py-4">
+        <p className="label text-ink/60">
           Project index — {String(projects.length).padStart(2, "0")} builds
         </p>
-        <p className="eyebrow hidden items-center gap-2 text-ink/60 lg:inline-flex">
-          <span className="h-1.5 w-1.5 rounded-full bg-gold-deep" aria-hidden="true" />
-          Hover to preview · Select to open
+        <p className="hidden font-serif text-[0.98rem] leading-none italic text-ink/65 lg:inline-block">
+          Hover to preview, select to open
         </p>
       </div>
 
@@ -103,29 +102,27 @@ export function ProjectIndex({ projects, onSelect }) {
               onFocus={() => setActiveIndex(null)}
               className="group flex w-full items-center gap-4 py-6 text-left md:gap-6 md:py-8"
             >
-              <span className="eyebrow w-6 shrink-0 text-gold-deep md:w-8">
+              <span className="w-7 shrink-0 font-serif text-[1.02rem] leading-none italic text-gold-deep md:w-9">
                 {project.index}
               </span>
 
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="text-[clamp(2rem,4.6vw,4.4rem)] leading-[1] font-light tracking-[-0.045em] text-ink transition-[transform,color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-hover:text-gold-deep">
+                  <span className="text-[clamp(1.9rem,4.2vw,3.9rem)] leading-[1.02] font-light tracking-[-0.035em] text-ink transition-colors duration-300 group-hover:text-gold-deep">
                     {project.name}
                   </span>
-                  <span className="eyebrow text-ink/60">{project.year}</span>
+                  <span className="label text-ink/60">{project.year}</span>
                   <span className="sr-only"> — open case study</span>
                 </span>
-                <span className="mt-2 block text-sm text-ink/60">
+                <span className="mt-1.5 block text-sm text-ink/65">
                   {project.indexCategory}
                 </span>
               </span>
 
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 text-ink transition-all duration-500 group-hover:border-gold-deep group-hover:bg-gold-deep group-hover:text-paper sm:h-12 sm:w-12">
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </span>
+              <ArrowUpRight
+                className="h-5 w-5 shrink-0 text-ink/45 transition-colors duration-300 group-hover:text-gold-deep"
+                aria-hidden="true"
+              />
             </button>
           </li>
         ))}
@@ -135,16 +132,16 @@ export function ProjectIndex({ projects, onSelect }) {
       <div
         ref={previewRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed top-0 left-0 z-40 hidden w-[clamp(250px,23vw,350px)] transition-opacity duration-300 lg:block ${
+        className={`pointer-events-none fixed top-0 left-0 z-40 hidden w-[clamp(240px,22vw,320px)] transition-opacity duration-300 lg:block ${
           activeIndex !== null ? "opacity-100" : "opacity-0"
         }`}
       >
         <div
-          className={`rotate-[-2.5deg] rounded-2xl border border-paper/15 bg-ink p-2 shadow-[0_30px_60px_-20px_rgba(14,14,12,0.55)] transition-transform duration-500 ${
-            activeIndex !== null ? "scale-100" : "scale-90"
+          className={`overflow-hidden rounded-[4px] border border-ink/15 bg-ink shadow-[0_24px_48px_-26px_rgba(14,14,12,0.5)] transition-transform duration-300 ${
+            activeIndex !== null ? "scale-100" : "scale-95"
           }`}
         >
-          <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-ink-soft">
+          <div className="relative aspect-[16/10] bg-ink-soft">
             {projects.map((project, index) => (
               <img
                 key={project.id}
@@ -159,14 +156,6 @@ export function ProjectIndex({ projects, onSelect }) {
                 }`}
               />
             ))}
-          </div>
-          <div className="flex items-center justify-between px-2.5 py-2.5 text-paper">
-            <span className="text-sm font-medium">
-              {activeIndex !== null ? projects[activeIndex].name : ""}
-            </span>
-            <span className="eyebrow text-gold">
-              {activeIndex !== null ? projects[activeIndex].index : ""}
-            </span>
           </div>
         </div>
       </div>

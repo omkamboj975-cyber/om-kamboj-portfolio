@@ -50,11 +50,12 @@ function Portfolio() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero ready={intro !== "playing"} />
 
-          <div className="relative border-y border-ink/12 py-5 md:py-6">
+          <div className="relative border-y border-ink/12 py-4 md:py-5">
             <Marquee
               items={marqueeItems}
               ariaLabel="What I work with"
-              itemClassName="text-[clamp(1.5rem,3.2vw,2.9rem)] leading-none font-light tracking-[-0.03em] text-ink"
+              separator="—"
+              itemClassName="font-serif text-[clamp(1.15rem,1.9vw,1.6rem)] leading-none italic tracking-[-0.01em] text-ink/80"
             />
           </div>
 

@@ -102,7 +102,7 @@ export function Preloader({ onReveal, onComplete }) {
       >
         <div
           data-fade
-          className="eyebrow flex items-center justify-between text-paper/60"
+          className="flex items-center justify-between text-[0.82rem] text-paper/60"
         >
           <span>Om Kamboj — Portfolio</span>
           <span>2026</span>
@@ -120,8 +120,8 @@ export function Preloader({ onReveal, onComplete }) {
 
         <div className="flex items-end justify-between gap-6">
           <div data-fade className="max-w-xs">
-            <p className="eyebrow text-paper/60">Full-Stack Developer</p>
-            <p className="mt-2 hidden text-sm text-paper/65 italic sm:block">
+            <p className="text-[0.86rem] text-paper/65">Full-Stack Developer</p>
+            <p className="mt-2 hidden font-serif text-[0.98rem] leading-snug italic text-paper/65 sm:block">
               Engineering ideas into products people use.
             </p>
           </div>
@@ -129,11 +129,13 @@ export function Preloader({ onReveal, onComplete }) {
           <div data-fade className="flex items-baseline gap-1.5">
             <span
               ref={numRef}
-              className="font-mono text-4xl leading-none tracking-tight text-paper tabular-nums sm:text-6xl"
+              className="text-4xl leading-none font-light tracking-[-0.03em] text-paper tabular-nums sm:text-6xl"
             >
               000
             </span>
-            <span className="font-mono text-sm text-gold">%</span>
+            <span className="font-serif text-2xl leading-none italic text-gold sm:text-3xl">
+              %
+            </span>
           </div>
         </div>
 

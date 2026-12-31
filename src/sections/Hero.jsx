@@ -1,10 +1,5 @@
 import { useRef } from "react";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Download,
-  MousePointer2,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { gsap, useGSAP } from "../lib/gsap";
 import { usePrefersReducedMotion } from "../hooks/useMediaQuery";
 import { useSmoothScroll } from "../hooks/useSmoothScroll";
@@ -89,17 +84,19 @@ export function Hero({ ready = true }) {
     >
       <div className="container-x relative flex flex-1 flex-col pt-5 pb-5 md:pt-8 md:pb-6">
         {/* Top rail */}
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <p data-hero-top className="eyebrow text-ink/60">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p data-hero-top className="text-[0.92rem] text-ink/68">
             Full-Stack Developer
-            <span className="mx-1.5 text-gold-deep" aria-hidden="true">
+            <span className="mx-2 hidden text-gold-deep sm:inline" aria-hidden="true">
               ·
             </span>
-            B.Tech CSE, Chitkara University
+            <span className="block sm:inline">
+              B.Tech CSE, Chitkara University
+            </span>
           </p>
           <p
             data-hero-top
-            className="eyebrow inline-flex items-center gap-2.5 text-ink/70"
+            className="inline-flex items-center gap-2.5 text-[0.92rem] text-ink/75"
           >
             <span className="status-dot" aria-hidden="true" />
             {profile.availability}
@@ -119,9 +116,8 @@ export function Hero({ ready = true }) {
             {!reducedMotion ? (
               <p
                 data-hero-copy
-                className="eyebrow hidden items-center gap-2 text-ink/60 lg:inline-flex"
+                className="hidden font-serif text-[0.98rem] leading-none italic text-ink/65 lg:inline-block"
               >
-                <MousePointer2 className="h-3.5 w-3.5 text-gold-deep" aria-hidden="true" />
                 Move your cursor — the orbit follows
               </p>
             ) : null}
@@ -139,9 +135,7 @@ export function Hero({ ready = true }) {
             <div className="mt-6 max-w-[35rem] lg:mt-7">
               <p data-hero-copy className="text-subheading text-ink">
                 Engineering ideas into{" "}
-                <span className="text-gold-deep italic">
-                  products people use.
-                </span>
+                <span className="accent">products people use.</span>
               </p>
 
               <p
@@ -163,7 +157,7 @@ export function Hero({ ready = true }) {
                   className="btn btn-primary"
                 >
                   View projects
-                  <ArrowDown className="icon-drop h-4 w-4" aria-hidden="true" />
+                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#contact"
@@ -171,30 +165,27 @@ export function Hero({ ready = true }) {
                   className="btn btn-outline"
                 >
                   Contact me
-                  <ArrowUpRight className="icon-shift h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
 
               <div
                 data-hero-copy
-                className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3"
+                className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-3"
               >
                 <SocialLinks />
                 <span
-                  className="hidden h-6 w-px bg-ink/15 sm:block"
+                  className="hidden h-5 w-px bg-ink/15 sm:block"
                   aria-hidden="true"
                 />
                 <a
                   href={profile.resumeUrl}
                   download="Om_Kamboj_Resume.pdf"
-                  className="group inline-flex items-center gap-2 text-sm font-medium text-ink/75 transition-colors duration-300 hover:text-ink"
+                  className="inline-flex items-center gap-2 py-1.5 -my-1.5 text-sm text-ink/72 transition-colors duration-300 hover:text-ink"
                 >
-                  <Download
-                    className="h-4 w-4 text-gold-deep transition-transform duration-300 group-hover:translate-y-0.5"
-                    aria-hidden="true"
-                  />
+                  <Download className="h-4 w-4 text-gold-deep" aria-hidden="true" />
                   Download resume
-                  <span className="eyebrow text-[10px] text-ink/60">PDF</span>
+                  <span className="text-xs text-ink/60">PDF</span>
                 </a>
               </div>
             </div>
@@ -208,8 +199,8 @@ export function Hero({ ready = true }) {
         >
           {heroMeta.map((item) => (
             <div key={item.label} className="flex flex-col gap-1">
-              <span className="eyebrow text-ink/60">{item.label}</span>
-              <span className="text-[0.95rem] font-medium tracking-[-0.01em] text-ink/85">
+              <span className="label text-ink/60">{item.label}</span>
+              <span className="text-[0.98rem] tracking-[-0.005em] text-ink/88">
                 {item.value}
               </span>
             </div>

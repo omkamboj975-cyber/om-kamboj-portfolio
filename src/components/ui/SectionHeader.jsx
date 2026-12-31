@@ -3,11 +3,12 @@ import { gsap, useGSAP } from "../../lib/gsap";
 import { usePrefersReducedMotion } from "../../hooks/useMediaQuery";
 
 /**
- * Numbered editorial section header with a per-character title reveal.
+ * Editorial section header: a quiet index + label line, a large display title
+ * with an optional serif-italic accent, and an optional standfirst.
  *
  * `title` is an array of entries:
  *   - string: a word or phrase
- *   - { text, accent: true }: italic gold emphasis
+ *   - { text, accent: true }: serif italic emphasis
  *   - { br: true }: manual line break
  */
 export function SectionHeader({ index, label, title, description, className = "" }) {
@@ -43,27 +44,12 @@ export function SectionHeader({ index, label, title, description, className = ""
   useGSAP(
     () => {
       if (reducedMotion) return;
-      const root = rootRef.current;
       const heading = headingRef.current;
-      if (!root || !heading) return;
+      if (!heading) return;
 
       const chars = heading.querySelectorAll("[data-char]");
-      const line = root.querySelector("[data-rail-line]");
 
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: heading, start: "top 86%", once: true },
-      });
-
-      if (line) {
-        tl.fromTo(
-          line,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 1.1, ease: "power3.out", transformOrigin: "left center" },
-          0,
-        );
-      }
-
-      tl.fromTo(
+      gsap.fromTo(
         chars,
         { yPercent: 118, opacity: 0 },
         {
@@ -72,8 +58,8 @@ export function SectionHeader({ index, label, title, description, className = ""
           duration: 0.95,
           stagger: 0.017,
           ease: "power4.out",
+          scrollTrigger: { trigger: heading, start: "top 86%", once: true },
         },
-        0.08,
       );
     },
     { scope: rootRef, dependencies: [reducedMotion, plainTitle], revertOnUpdate: true },
@@ -81,17 +67,14 @@ export function SectionHeader({ index, label, title, description, className = ""
 
   return (
     <div ref={rootRef} className={className}>
-      <div className="section-rail flex items-center gap-4">
-        <span className="section-rail-index eyebrow">{index}</span>
-        <span
-          data-rail-line
-          className="section-rail-line h-px flex-1 origin-left"
-          aria-hidden="true"
-        />
-        <span className="eyebrow text-right">{label}</span>
+      <div className="flex items-baseline gap-3">
+        <span className="section-index font-serif text-[1.02rem] leading-none italic">
+          {index}
+        </span>
+        <span className="label section-copy">{label}</span>
       </div>
 
-      <div className="mt-7 grid gap-x-10 gap-y-6 md:mt-9 lg:grid-cols-12 lg:items-end">
+      <div className="mt-5 grid gap-x-10 gap-y-5 md:mt-6 lg:grid-cols-12 lg:items-end">
         <h2
           ref={headingRef}
           aria-label={plainTitle}
@@ -113,7 +96,11 @@ export function SectionHeader({ index, label, title, description, className = ""
                     {Array.from(token.word).map((char, charIndex) => (
                       <span
                         key={charIndex}
-                        className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom"
+                        className={`inline-block overflow-hidden align-bottom ${
+                          token.accent
+                            ? "pb-[0.22em] -mb-[0.22em]"
+                            : "pb-[0.16em] -mb-[0.16em]"
+                        }`}
                       >
                         <span data-char className="inline-block will-change-transform">
                           {char}

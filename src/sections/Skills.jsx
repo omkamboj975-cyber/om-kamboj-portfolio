@@ -3,7 +3,6 @@ import { gsap, useGSAP } from "../lib/gsap";
 import { usePrefersReducedMotion } from "../hooks/useMediaQuery";
 import { coreCS, skillGroups } from "../data/skills";
 import SectionHeader from "../components/ui/SectionHeader";
-import TechIcon from "../components/ui/TechIcon";
 
 /**
  * Technical skills grouped by where they show up in a product. No progress
@@ -44,34 +43,31 @@ export function Skills() {
     <section
       ref={sectionRef}
       id="skills"
-      className="section-dark relative rounded-b-[2rem] border-t border-paper/10 pb-20 md:rounded-b-[3rem] md:pb-28"
+      className="section-dark relative border-t border-paper/10 pb-20 md:pb-28 lg:pb-32"
     >
-      <div className="container-x pt-20 md:pt-24 lg:pt-28">
+      <div className="container-x pt-16 md:pt-20 lg:pt-24">
         <SectionHeader
           index="03"
           label="Toolkit"
-          title={["Technical", { text: "skills", accent: true }]}
+          title={["Technical skills"]}
           description="The stack I reach for, grouped by where it shows up in a product — no percentages, no buzzword bingo."
         />
 
         <div
           ref={gridRef}
-          className="mt-12 grid gap-x-10 md:mt-16 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-12"
+          className="mt-12 grid gap-x-10 md:mt-14 md:grid-cols-2 xl:grid-cols-3 xl:gap-x-12"
         >
           {skillGroups.map((group) => (
             <article
               key={group.index}
               data-skill-group
-              className="group flex flex-col border-t border-paper/12 py-7 md:py-9"
+              className="flex flex-col border-t border-paper/15 py-7 md:py-8"
             >
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="eyebrow text-gold">{group.index}</span>
-                <span className="eyebrow text-paper/60">
-                  {String(group.skills.length).padStart(2, "0")} items
-                </span>
-              </div>
+              <span className="font-serif text-[1.05rem] leading-none italic text-gold">
+                {group.index}
+              </span>
 
-              <h3 className="mt-4 text-[1.7rem] leading-tight font-light tracking-[-0.03em] text-paper transition-colors duration-500 group-hover:text-gold md:text-[1.9rem]">
+              <h3 className="mt-4 text-[1.6rem] leading-tight font-light tracking-[-0.025em] text-paper md:text-[1.75rem]">
                 {group.title}
               </h3>
 
@@ -79,29 +75,20 @@ export function Skills() {
                 {group.description}
               </p>
 
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="dot-list mt-5 text-[0.92rem] leading-[1.6] text-paper/85">
                 {group.skills.map((skill) => (
-                  <li key={skill} className="chip">
-                    <TechIcon name={skill} className="h-3.5 w-3.5 text-gold" />
-                    {skill}
-                  </li>
+                  <li key={skill}>{skill}</li>
                 ))}
               </ul>
             </article>
           ))}
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-paper/10 bg-paper/[0.03] px-5 py-5 sm:flex-row sm:items-center sm:justify-between md:px-7">
-          <p className="eyebrow shrink-0 text-gold">Core CS fundamentals</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-paper/70">
+        <div className="mt-10 flex flex-col gap-3 border-t border-paper/15 pt-6 sm:flex-row sm:items-baseline sm:gap-8">
+          <p className="shrink-0 text-sm text-gold">Core CS fundamentals</p>
+          <ul className="dot-list text-sm text-paper/75">
             {coreCS.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span
-                  className="h-1 w-1 shrink-0 rounded-full bg-gold"
-                  aria-hidden="true"
-                />
-                {item}
-              </li>
+              <li key={item}>{item}</li>
             ))}
           </ul>
         </div>

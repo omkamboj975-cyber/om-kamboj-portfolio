@@ -140,9 +140,9 @@ export function Navbar() {
         }`}
       >
         <div
-          className={`border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+          className={`border-b transition-[background-color,border-color] duration-500 ${
             scrolled && !open
-              ? "border-ink/10 bg-paper/85 backdrop-blur-xl"
+              ? "border-ink/10 bg-paper"
               : "border-transparent bg-transparent"
           }`}
         >
@@ -150,23 +150,19 @@ export function Navbar() {
             <a
               href="#home"
               onClick={(event) => goTo(event, "home")}
-              className="group flex shrink-0 items-center gap-2.5 text-[1.02rem] font-black tracking-[-0.03em] uppercase"
+              className="shrink-0 text-[1.05rem] leading-none font-black tracking-[-0.03em] uppercase"
               aria-label="Om Kamboj — back to top"
             >
-              <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-                <span className="absolute h-2.5 w-2.5 rounded-full border border-gold-deep/60 transition-transform duration-500 group-hover:scale-125" />
-                <span className="h-1.5 w-1.5 rounded-full bg-gold-deep transition-transform duration-500 group-hover:scale-75" />
-              </span>
               Om Kamboj
             </a>
 
             <nav aria-label="Primary" className="hidden lg:block">
-              <ul className="flex items-center gap-5 xl:gap-7">
+              <ul className="flex items-center gap-6 xl:gap-8">
                 {navLinks.map((link) => (
                   <li key={link.id}>
                     <a
                       href={`#${link.id}`}
-                      className="nav-link eyebrow"
+                      className="nav-link"
                       data-active={active === link.id}
                       aria-current={active === link.id ? "location" : undefined}
                       onClick={(event) => goTo(event, link.id)}
@@ -178,11 +174,11 @@ export function Navbar() {
               </ul>
             </nav>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-3">
               <a
                 href={profile.resumeUrl}
                 download="Om_Kamboj_Resume.pdf"
-                className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-[0.8rem] font-medium text-ink/70 transition-colors duration-300 hover:text-ink sm:inline-flex"
+                className="hidden items-center gap-1.5 py-2 -my-2 text-[0.85rem] text-ink/70 transition-colors duration-300 hover:text-ink sm:inline-flex"
                 aria-label="Download Om Kamboj's resume (PDF)"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -195,7 +191,7 @@ export function Navbar() {
                 className="btn btn-primary btn-sm hidden sm:inline-flex"
               >
                 Let&apos;s talk
-                <ArrowUpRight className="icon-shift h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
 
               <button
@@ -204,7 +200,7 @@ export function Navbar() {
                   setHidden(false);
                   setOpen(true);
                 }}
-                className="inline-flex items-center gap-2.5 rounded-full border border-ink/20 px-4 py-2.5 text-[0.8rem] font-medium transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper lg:hidden"
+                className="inline-flex items-center gap-2.5 py-2 text-[0.88rem] text-ink transition-colors duration-300 hover:text-gold-deep lg:hidden"
                 aria-expanded={open}
                 aria-controls="site-menu"
                 aria-haspopup="dialog"
@@ -240,18 +236,8 @@ export function Navbar() {
             open ? "translate-y-0" : "-translate-y-5"
           }`}
         >
-          {/* Decorative orbit */}
-          <div
-            className="pointer-events-none absolute -top-24 -right-28 h-80 w-80 rounded-full border border-gold/15 sm:h-[28rem] sm:w-[28rem]"
-            aria-hidden="true"
-          >
-            <div className="absolute inset-8 rounded-full border border-gold/10" />
-            <div className="absolute top-1/2 left-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-2xl" />
-          </div>
-
           <div className="container-x relative flex h-[4.5rem] shrink-0 items-center justify-between border-b border-paper/10 md:h-20">
-            <span className="flex items-center gap-2.5 text-[1.02rem] font-black tracking-[-0.03em] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+            <span className="text-[1.05rem] leading-none font-black tracking-[-0.03em] text-paper uppercase">
               Om Kamboj
             </span>
             <button
@@ -278,21 +264,17 @@ export function Navbar() {
                   <a
                     href={`#${link.id}`}
                     onClick={(event) => goTo(event, link.id)}
-                    className={`group flex items-center justify-between gap-4 py-3 sm:py-4 ${
-                      active === link.id ? "text-gold" : "text-paper"
+                    className={`flex items-baseline gap-4 py-3 transition-colors duration-300 sm:gap-5 sm:py-4 ${
+                      active === link.id ? "text-gold" : "text-paper hover:text-gold/80"
                     }`}
                     aria-current={active === link.id ? "location" : undefined}
                   >
-                    <span className="flex items-baseline gap-4">
-                      <span className="eyebrow text-gold">{link.index}</span>
-                      <span className="text-[clamp(2rem,8.5vw,3.6rem)] leading-[1.05] font-light tracking-[-0.035em] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2">
-                        {link.label}
-                      </span>
+                    <span className="w-7 shrink-0 font-serif text-[1.05rem] italic text-gold">
+                      {link.index}
                     </span>
-                    <ArrowUpRight
-                      className="h-5 w-5 opacity-30 transition-[opacity,transform] duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
+                    <span className="text-[clamp(2rem,8vw,3.4rem)] leading-[1.05] font-light tracking-[-0.03em]">
+                      {link.label}
+                    </span>
                   </a>
                 </li>
               ))}
@@ -302,10 +284,10 @@ export function Navbar() {
           <div className="container-x relative shrink-0 border-t border-paper/10 py-5 sm:py-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="eyebrow text-paper/60">Get in touch</p>
+                <p className="label text-paper/60">Get in touch</p>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="link-underline mt-1.5 inline-block text-base text-paper/85 sm:text-lg"
+                  className="link-underline mt-1 inline-block text-base text-paper/85 sm:text-lg"
                 >
                   {profile.email}
                 </a>

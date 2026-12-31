@@ -85,12 +85,12 @@ export function Lightbox({ shots, index, title, liveUrl, onClose, onNavigate }) 
       role="dialog"
       aria-modal="true"
       aria-label={`${title} screenshots`}
-      className="theme-dark fixed inset-0 z-[120] flex flex-col bg-ink/95 text-paper backdrop-blur-md"
+      className="theme-dark fixed inset-0 z-[120] flex flex-col bg-ink/97 text-paper"
     >
       <div className="flex items-center justify-between gap-4 border-b border-paper/10 px-5 py-4 sm:px-8">
         <div className="min-w-0">
-          <p className="eyebrow text-gold">{title}</p>
-          <p className="mt-1 truncate text-sm text-paper/60">
+          <p className="font-serif text-[1.1rem] italic leading-none text-gold">{title}</p>
+          <p className="mt-2 truncate text-sm text-paper/65">
             {shot.label} — {String(index + 1).padStart(2, "0")} /{" "}
             {String(total).padStart(2, "0")}
           </p>
@@ -129,7 +129,7 @@ export function Lightbox({ shots, index, title, liveUrl, onClose, onNavigate }) 
           <button
             type="button"
             onClick={() => go(-1)}
-            className="icon-link absolute left-2 top-1/2 z-10 -translate-y-1/2 bg-ink/60 backdrop-blur-sm sm:left-6"
+            className="icon-link absolute left-2 top-1/2 z-10 -translate-y-1/2 bg-ink/70 sm:left-6"
             aria-label="Previous screenshot"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -146,11 +146,11 @@ export function Lightbox({ shots, index, title, liveUrl, onClose, onNavigate }) 
             alt={shot.alt}
             width={1440}
             height={900}
-            className="lightbox-image max-h-[64vh] w-auto max-w-full rounded-xl border border-paper/10 object-contain shadow-2xl"
+            className="lightbox-image max-h-[64vh] w-auto max-w-full rounded-[3px] border border-paper/10 object-contain"
           />
           <figcaption className="max-w-2xl px-2 text-center" aria-live="polite">
             <p className="text-sm text-paper/80">{shot.caption}</p>
-            <p className="eyebrow mt-2 text-[10px] text-paper/60">
+            <p className="mt-2 text-xs text-paper/60">
               Use ← → to browse · Esc to close
             </p>
           </figcaption>
@@ -160,7 +160,7 @@ export function Lightbox({ shots, index, title, liveUrl, onClose, onNavigate }) 
           <button
             type="button"
             onClick={() => go(1)}
-            className="icon-link absolute right-2 top-1/2 z-10 -translate-y-1/2 bg-ink/60 backdrop-blur-sm sm:right-6"
+            className="icon-link absolute right-2 top-1/2 z-10 -translate-y-1/2 bg-ink/70 sm:right-6"
             aria-label="Next screenshot"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />

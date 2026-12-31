@@ -11,7 +11,7 @@ export function Marquee({
   items,
   className = "",
   itemClassName = "",
-  separator = "✳",
+  separator = "—",
   speed = 110,
   ariaLabel = "Highlights",
 }) {
@@ -69,7 +69,7 @@ export function Marquee({
           >
             <span className="whitespace-nowrap">{item}</span>
             <span
-              className="mx-6 inline-block font-sans text-[0.55em] text-gold-deep sm:mx-9"
+              className="mx-5 inline-block font-serif text-[0.9em] text-gold-deep sm:mx-8"
               aria-hidden="true"
             >
               {separator}
@@ -90,9 +90,9 @@ export function Marquee({
       >
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {items.map((item) => (
-            <span key={item} className={`flex items-center gap-6 ${itemClassName}`}>
+            <span key={item} className={`inline-flex items-center gap-5 ${itemClassName}`}>
               {item}
-              <span className="text-[0.55em] text-gold-deep" aria-hidden="true">
+              <span className="text-[0.9em] text-gold-deep" aria-hidden="true">
                 {separator}
               </span>
             </span>

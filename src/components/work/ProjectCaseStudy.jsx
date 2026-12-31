@@ -1,16 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import ProjectScreens from "./ProjectScreens";
-import TechIcon from "../ui/TechIcon";
 
 function StackList({ stack }) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="dot-list text-[0.9rem] leading-[1.7] text-ink/75">
       {stack.map((item) => (
-        <li key={item} className="chip">
-          <TechIcon name={item} className="h-3.5 w-3.5 text-gold-deep" />
-          {item}
-        </li>
+        <li key={item}>{item}</li>
       ))}
     </ul>
   );
@@ -28,7 +24,7 @@ function ProjectLinks({ project, small = false }) {
         className={`btn btn-primary${size}`}
       >
         Visit live site
-        <ArrowUpRight className="icon-shift h-4 w-4" aria-hidden="true" />
+        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
       </a>
       <a
         href={project.githubUrl}
@@ -50,21 +46,23 @@ export function FeaturedProject({ project }) {
       <div className="border-t border-ink/12 pt-8 md:pt-10">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2 text-ink/60">
-              <span className="text-gold-deep">
-                {project.index} / Featured build
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-ink/65">
+              <span className="font-serif text-[1.08rem] leading-none italic text-gold-deep">
+                {project.index}
               </span>
-              <span className="hidden h-px w-6 bg-ink/20 sm:block" aria-hidden="true" />
+              <span>Featured build</span>
+              <span className="hidden h-3 w-px bg-ink/20 sm:block" aria-hidden="true" />
               <span>{project.timeline}</span>
-              <span className="hidden h-px w-6 bg-ink/20 sm:block" aria-hidden="true" />
+              <span className="hidden h-3 w-px bg-ink/20 sm:block" aria-hidden="true" />
               <span>{project.subtitle}</span>
             </div>
 
-            <h3 className="mt-4 text-[clamp(3.4rem,8vw,7.5rem)] leading-[0.88] font-light tracking-[-0.055em] text-ink">
+            <h3 className="mt-4 text-[clamp(2.8rem,6vw,5.4rem)] leading-[0.95] font-light tracking-[-0.045em] text-ink">
               {project.name}
-              <span className="text-gold-deep">.</span>
             </h3>
-            <p className="mt-3 text-lg text-ink/60 italic">{project.tagline}</p>
+            <p className="mt-3 font-serif text-[1.2rem] leading-snug italic text-ink/65">
+              {project.tagline}
+            </p>
           </div>
 
           <div className="lg:pb-2">
@@ -76,9 +74,11 @@ export function FeaturedProject({ project }) {
           <ProjectScreens project={project} eager />
         </div>
 
-        <div className="mt-12 grid gap-10 xl:mt-16 xl:grid-cols-12 xl:gap-12">
+        <div className="mt-12 grid gap-10 xl:mt-14 xl:grid-cols-12 xl:gap-12">
           <div className="xl:col-span-5">
-            <p className="eyebrow text-gold-deep">Overview</p>
+            <h4 className="font-serif text-[1.18rem] leading-none italic text-gold-deep">
+              Overview
+            </h4>
             <div className="mt-4 max-w-[44rem] space-y-4">
               {project.overview.map((paragraph) => (
                 <p
@@ -91,58 +91,60 @@ export function FeaturedProject({ project }) {
             </div>
 
             <div className="mt-7">
-              <p className="eyebrow text-ink/60">Stack</p>
-              <div className="mt-3">
+              <p className="label text-ink/60">Stack</p>
+              <div className="mt-2">
                 <StackList stack={project.stack} />
               </div>
             </div>
 
-            <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink/65">
-              <span className="eyebrow text-ink/60">Role</span>
+            <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink/72">
+              <span className="label text-ink/60">Role</span>
               <span>{project.role}</span>
             </p>
           </div>
 
           <div className="xl:col-span-7">
-            <p className="eyebrow text-gold-deep">Highlights</p>
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
+            <h4 className="font-serif text-[1.18rem] leading-none italic text-gold-deep">
+              Highlights
+            </h4>
+            <div className="mt-4 grid gap-x-8 gap-y-6 md:grid-cols-3">
               {project.highlights.map((highlight, index) => (
                 <div
                   key={highlight.title}
-                  className="rounded-2xl border border-ink/12 bg-paper-soft/65 p-5"
+                  className="border-t border-ink/15 pt-4"
                 >
-                  <span className="eyebrow text-gold-deep">
+                  <span className="label text-ink/60">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h4 className="mt-3 text-[1.12rem] leading-snug font-medium tracking-[-0.02em] text-ink">
+                  <h5 className="mt-2.5 text-[1.06rem] leading-snug tracking-[-0.012em] text-ink">
                     {highlight.title}
-                  </h4>
-                  <p className="section-copy mt-2.5 text-[0.9rem] leading-[1.62]">
+                  </h5>
+                  <p className="section-copy mt-2 text-[0.9rem] leading-[1.62]">
                     {highlight.body}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 rounded-[1.5rem] bg-ink p-6 text-paper sm:p-7 lg:mt-8 lg:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="eyebrow text-gold">Under the hood</p>
-                <span className="eyebrow text-paper/60">Engineering notes</span>
-              </div>
-              <ul className="mt-5 space-y-4">
-                {project.underTheHood.map((note) => (
+            <div className="mt-8">
+              <h4 className="font-serif text-[1.18rem] leading-none italic text-gold-deep">
+                Under the hood
+              </h4>
+              <ol className="mt-4 divide-y divide-ink/10 border-t border-ink/15">
+                {project.underTheHood.map((note, index) => (
                   <li
                     key={note.slice(0, 24)}
-                    className="flex gap-3.5 text-[0.93rem] leading-[1.66] text-paper/78"
+                    className="grid grid-cols-[1.75rem_1fr] gap-4 py-3.5"
                   >
-                    <span
-                      className="mt-[0.62rem] h-1 w-1 shrink-0 rounded-full bg-gold"
-                      aria-hidden="true"
-                    />
-                    <span>{note}</span>
+                    <span className="label pt-0.5 text-ink/60">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[0.92rem] leading-[1.66] text-ink/72">
+                      {note}
+                    </span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
           </div>
         </div>
@@ -178,51 +180,51 @@ export function CompactProject({ project, reversed = false }) {
               : "lg:order-2 lg:col-span-5"
           }`}
         >
-          <div className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2 text-ink/60">
-            <span className="text-gold-deep">
-              {project.index} / {project.year}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-ink/65">
+            <span className="font-serif text-[1.08rem] leading-none italic text-gold-deep">
+              {project.index}
             </span>
-            <span className="hidden h-px w-6 bg-ink/20 sm:block" aria-hidden="true" />
+            <span>{project.year}</span>
+            <span className="hidden h-3 w-px bg-ink/20 sm:block" aria-hidden="true" />
             <span>{project.timeline}</span>
-            <span className="hidden h-px w-6 bg-ink/20 sm:block" aria-hidden="true" />
+            <span className="hidden h-3 w-px bg-ink/20 sm:block" aria-hidden="true" />
             <span>{isTeam ? "Team of 4" : "Solo build"}</span>
           </div>
 
-          <h3 className="mt-4 text-[clamp(2.8rem,5.2vw,4.8rem)] leading-[0.9] font-light tracking-[-0.055em] text-ink">
+          <h3 className="mt-4 text-[clamp(2.4rem,4.7vw,4.2rem)] leading-[0.98] font-light tracking-[-0.045em] text-ink">
             {project.name}
-            <span className="text-gold-deep">.</span>
           </h3>
-          <p className="mt-2.5 text-base text-ink/60 italic">
+          <p className="mt-2.5 font-serif text-[1.1rem] leading-snug italic text-ink/65">
             {project.subtitle} — {project.tagline}
           </p>
 
           <p className="text-prose section-copy mt-4">{project.overview[0]}</p>
 
           {isTeam ? (
-            <div className="mt-4 rounded-2xl border border-gold-deep/20 bg-gold/10 px-4 py-3.5 text-sm leading-relaxed text-ink/80">
-              <span className="eyebrow mr-2 text-gold-deep">Team project</span>
+            <div className="mt-5 border-y border-ink/12 py-4 text-sm leading-[1.65] text-ink/75">
+              <span className="mr-1.5 font-serif text-[1.03rem] italic text-gold-deep">
+                Team project.
+              </span>
               {project.teamNote}
             </div>
           ) : null}
 
           {project.highlights ? (
             <div className="mt-6 border-t border-ink/12 pt-5">
-              <p className="eyebrow text-gold-deep">
+              <h4 className="font-serif text-[1.15rem] leading-none italic text-gold-deep">
                 What makes it interesting
-              </p>
+              </h4>
               <ul className="mt-4 space-y-3.5">
                 {project.highlights.map((highlight, index) => (
                   <li
                     key={highlight.title}
                     className="grid grid-cols-[1.75rem_1fr] gap-2.5"
                   >
-                    <span className="eyebrow pt-1 text-ink/60">
+                    <span className="label pt-0.5 text-ink/60">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <p className="text-[0.93rem] leading-[1.62] text-ink/70">
-                      <span className="font-medium text-ink">
-                        {highlight.title}.
-                      </span>{" "}
+                    <p className="text-[0.93rem] leading-[1.62] text-ink/72">
+                      <span className="text-ink">{highlight.title}.</span>{" "}
                       {highlight.body}
                     </p>
                   </li>
@@ -233,15 +235,17 @@ export function CompactProject({ project, reversed = false }) {
 
           {project.contributions ? (
             <div className="mt-6 border-t border-ink/12 pt-5">
-              <p className="eyebrow text-gold-deep">What I worked on</p>
+              <h4 className="font-serif text-[1.15rem] leading-none italic text-gold-deep">
+                What I worked on
+              </h4>
               <ul className="mt-4 space-y-2.5">
                 {project.contributions.map((item) => (
                   <li
                     key={item.slice(0, 18)}
-                    className="flex gap-3 text-[0.93rem] leading-[1.6] text-ink/75"
+                    className="grid grid-cols-[1rem_1fr] gap-2 text-[0.93rem] leading-[1.62] text-ink/72"
                   >
                     <span
-                      className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-gold-deep"
+                      className="mt-[0.6rem] h-1 w-1 rounded-full bg-gold-deep"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -251,14 +255,14 @@ export function CompactProject({ project, reversed = false }) {
             </div>
           ) : null}
 
-          <div className="mt-6">
-            <p className="eyebrow text-ink/60">Stack</p>
-            <div className="mt-3">
+          <div className="mt-6 border-t border-ink/12 pt-5">
+            <p className="label text-ink/60">Stack</p>
+            <div className="mt-2">
               <StackList stack={project.stack} />
             </div>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-7">
             <ProjectLinks project={project} small />
           </div>
         </div>

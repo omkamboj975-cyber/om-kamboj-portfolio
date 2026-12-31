@@ -60,7 +60,7 @@ export function Contact() {
     <section
       ref={sectionRef}
       id="contact"
-      className="section-dark relative rounded-t-[2rem] pt-20 md:rounded-t-[3rem] md:pt-28 lg:pt-32"
+      className="section-dark relative pt-20 pb-16 md:pt-28 md:pb-20 lg:pt-32 lg:pb-24"
     >
       <div className="container-x">
         <SectionHeader
@@ -75,16 +75,18 @@ export function Contact() {
           description="Have a role, a project or an idea worth exploring? I'd love to hear about it."
         />
 
-        <div className="mt-12 grid gap-10 border-t border-paper/12 pt-10 md:mt-16 md:pt-12 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-12 grid gap-10 border-t border-paper/12 pt-10 md:mt-14 md:pt-12 lg:grid-cols-12 lg:gap-12">
           <div data-contact-reveal className="lg:col-span-7">
-            <p className="eyebrow text-gold">Say hello</p>
+            <p className="font-serif text-[1.08rem] leading-none italic text-gold">
+              Say hello
+            </p>
             <a
               href={`mailto:${profile.email}`}
-              className="group mt-4 block text-[clamp(1.5rem,4vw,3.9rem)] leading-[1.08] font-light tracking-[-0.035em] break-all text-paper sm:break-normal"
+              className="mt-4 block text-[clamp(1.5rem,3.8vw,3.6rem)] leading-[1.08] font-light tracking-[-0.03em] break-all text-paper sm:break-normal"
             >
               <span className="link-underline">{profile.email}</span>
               <ArrowUpRight
-                className="ml-2 inline-block h-[0.62em] w-[0.62em] text-gold transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+                className="ml-2 inline-block h-[0.6em] w-[0.6em] text-gold"
                 aria-hidden="true"
               />
             </a>
@@ -107,7 +109,7 @@ export function Contact() {
                 className="btn btn-gold btn-sm"
               >
                 Write an email
-                <ArrowUpRight className="icon-shift h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <span role="status" aria-live="polite" className="sr-only">
                 {copied ? "Email address copied to clipboard" : ""}
@@ -116,7 +118,7 @@ export function Contact() {
           </div>
 
           <div data-contact-reveal className="lg:col-span-5">
-            <p className="text-[1.14rem] leading-[1.68] font-light text-paper/85">
+            <p className="text-[1.1rem] leading-[1.68] font-light text-paper/85">
               I&apos;m currently looking for SDE and full-stack internship
               opportunities. Whether you&apos;re a recruiter with a role, a
               developer who wants to compare notes on real-time systems, or a
@@ -125,12 +127,12 @@ export function Contact() {
 
             <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-paper/12 pt-6">
               <div>
-                <p className="eyebrow text-paper/60">Location</p>
-                <p className="mt-2 text-sm text-paper/80">{profile.location}</p>
+                <p className="label text-paper/60">Location</p>
+                <p className="mt-1.5 text-sm text-paper/80">{profile.location}</p>
               </div>
               <div>
-                <p className="eyebrow text-paper/60">Availability</p>
-                <p className="mt-2 inline-flex items-center gap-2 text-sm text-paper/80">
+                <p className="label text-paper/60">Availability</p>
+                <p className="mt-1.5 inline-flex items-center gap-2 text-sm text-paper/80">
                   <span className="status-dot" aria-hidden="true" />
                   Open to internships
                 </p>

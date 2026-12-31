@@ -56,7 +56,7 @@ export function ProjectScreens({ project, eager = false }) {
         <div
           role="tablist"
           aria-label={`${project.name} screenshots`}
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center gap-x-6 gap-y-2"
           onKeyDown={handleTabKeyDown}
         >
           {project.screenshots.map((shot, index) => {
@@ -75,15 +75,15 @@ export function ProjectScreens({ project, eager = false }) {
                 aria-controls={`shots-panel-${project.id}`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveIndex(index)}
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[0.78rem] font-medium transition-all duration-300 ${
+                className={`inline-flex items-baseline gap-1.5 border-b pb-1.5 text-[0.86rem] transition-colors duration-300 ${
                   selected
-                    ? "border-ink bg-ink text-paper"
-                    : "border-ink/15 text-ink/60 hover:border-ink/40 hover:text-ink"
+                    ? "border-ink text-ink"
+                    : "border-transparent text-ink/60 hover:border-ink/25 hover:text-ink"
                 }`}
               >
                 <span
-                  className={`font-mono text-[10px] tracking-wider ${
-                    selected ? "text-gold" : "text-ink/60"
+                  className={`font-serif text-[0.95rem] leading-none italic ${
+                    selected ? "text-gold-deep" : "text-ink/60"
                   }`}
                   aria-hidden="true"
                 >
@@ -95,7 +95,7 @@ export function ProjectScreens({ project, eager = false }) {
           })}
         </div>
 
-        <p className="hidden items-center gap-1.5 text-[0.78rem] font-medium text-ink/60 sm:inline-flex">
+        <p className="hidden items-center gap-1.5 text-[0.8rem] text-ink/60 sm:inline-flex">
           <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
           Select the image to enlarge
         </p>
